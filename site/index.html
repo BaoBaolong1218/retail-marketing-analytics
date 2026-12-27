@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="6.4 万名历史客户的三组随机邮件实验复盘。从购买率增量到成本边界，含可编辑 SQL 和投放测算。">
+<title>RE:TAIL　电商老客召回与增量分析</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c53927'/%3E%3Cpath d='M4 9h24v14H4zM4 9l12 9L28 9' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--cover:url('%%COVER%%');--visit:url('%%VISIT%%');--cost:url('%%COST%%')}
+%%STYLE%%
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="brand" viewBox="0 0 43 32"><path d="M1 3h40L21 17.2zM1 7.3l17 12.1L1 29zM41 7.3L24 19.4 41 29zM6.5 29l14.5-8.2L35.5 29z" fill="currentColor"/></symbol>
+</svg>
+<a href="#experiment" class="skip">跳到实验数据</a>
+<header class="topbar">
+ <div class="wrap mast">
+  <a class="wordmark" href="#home" aria-label="RE:TAIL 返回封面"><svg aria-hidden="true"><use href="#brand"/></svg><span>RE<span>:</span>TAIL</span></a>
+  <nav id="nav" aria-label="主要章节">
+   <a class="active" href="#home">概览</a><a href="#experiment">实验对照</a><a href="#path">转化拆解</a><a href="#people">客群策略</a><a href="#budget">投放测算</a>
+  </nav>
+  <div class="mast-actions">
+   <button class="plain mast-show" data-show aria-label="演示模式"><i data-i="play"></i> 演示模式</button>
+   <button class="sqlcta" data-sql="overall"><i data-i="code"></i> SQL 工作台</button>
+   <button id="menu" class="round mobile-only" aria-controls="nav" aria-expanded="false" aria-label="目录"><i data-i="menu"></i></button>
+  </div>
+ </div>
+ <div class="reading"></div>
+</header>
+<main>
+ <section id="home" aria-label="项目概览">
+  <div class="hero" aria-roledescription="轮播图" aria-label="三项主要发现">
+    <div id="photographs" aria-hidden="true"><div class="cover pic on"></div><div class="visit pic"></div><div class="cost pic"></div></div>
+    <div class="wrap hero-inner">
+     <div class="hero-text">
+      <div class="eyebrow"><span class="rule"></span> 电商老客召回 <span class="slash">/</span> A/B/n 随机实验</div>
+      <div id="heroStory" aria-live="polite">
+       <h1>每万名老客，<br>多了 <em>68</em> 位买家。</h1>
+       <p>两周内，男装邮件组购买率为 <b>1.253%</b>，不发组为 <b>0.573%</b>。<br>每万人新增买家的 95% 置信区间为 50–86 人。</p>
+      </div>
+      <div class="hero-actions">
+       <a class="btn primary" id="heroGo" href="#experiment"><span>查看实验证据</span><i data-i="downRight"></i></a>
+       <button class="text-link" data-method="design">数据与方法 <i data-i="upRight"></i></button>
+      </div>
+     </div>
+     <div class="hero-bottom">
+       <div class="paginator" role="group" aria-label="选择封面">
+        <span class="page-n" id="heroNo">01</span>
+        <div class="rails"><button aria-label="购买增量" data-hero="0" aria-pressed="true"></button><button aria-label="访问贡献" data-hero="1" aria-pressed="false"></button><button aria-label="保本成本" data-hero="2" aria-pressed="false"></button></div>
+        <span class="page-total">03</span>
+       </div>
+       <div class="hero-arrows"><button class="round" id="backCover" aria-label="上一张封面"><i data-i="left"></i></button><button class="round" id="nextCover" aria-label="下一张封面"><i data-i="right"></i></button></div>
+     </div>
+    </div>
+  </div>
+  <div class="snapshot"><div class="wrap stats" id="cards"></div></div>
+ </section>
+ <section id="experiment" class="section">
+  <div class="wrap">
+   <div class="heading">
+    <div><div class="kicker"><b>01</b> EXPERIMENT</div>
+     <h2>哪封邮件带来的购买更多？</h2>
+     <p>6.4 万名过去一年消费过的客户随机分为三组，追踪两周内的访问、购买和消费金额。</p>
+    </div>
+    <button class="outline" data-method="quality"><i data-i="shield"></i> 查看实验质检</button>
+   </div>
+   <div class="experiment-grid">
+    <article class="chart-box">
+     <div class="box-title"><h3>三组表现</h3>
+      <div class="seg" id="metricSwitch" aria-label="比较指标" role="group"><button data-metric="cr" aria-pressed="true">购买率</button><button data-metric="vr" aria-pressed="false">访问率</button><button data-metric="rpu" aria-pressed="false">人均销售额</button></div>
+     </div>
+     <div id="armChart"></div>
+     <div class="chart-note"><span id="metricNote"></span><button class="inline" data-sql="overall"><i data-i="code"></i> 取数 SQL</button></div>
+    </article>
+    <article class="effect-box">
+     <div class="box-title"><h3>购买增量</h3>
+      <label class="select-wrap"><select id="compare" aria-label="增量比较基准"></select><i data-i="chevron"></i></label>
+     </div>
+     <div id="contrast" aria-live="polite"></div>
+    </article>
+   </div>
+   <details class="fold" id="fullTable"><summary>查看人数、销售额和显著性检验 <i data-i="plus"></i></summary>
+    <div class="fold-body">
+     <div class="data-toolbar"><h3>实验分组明细</h3><button class="inline" id="armCsv"><i data-i="download"></i> 下载 CSV</button></div>
+     <div id="numbers" class="t-wrap" tabindex="0"></div>
+     <h3>两周购买率差异</h3><div id="tests" class="t-wrap" tabindex="0"></div>
+     <p class="note">全体入组客户均计入分母。三次双侧比例 Z 检验做 Holm 校正，95% 置信区间为单次比较区间。金额区间使用组内有放回抽样 10,000 次的分位数。</p>
+    </div>
+   </details>
+  </div>
+ </section>
+ <section id="path" class="section night">
+  <div class="wrap">
+   <div class="heading">
+    <div><div class="kicker"><b>02</b> CONVERSION</div><h2>更多人回访，还是访客更愿意买？</h2></div>
+    <div class="seg dark" id="pathSwitch" role="group" aria-label="拆解邮件类型"><button data-path="1" aria-pressed="true">男装邮件</button><button data-path="2" aria-pressed="false">女装邮件</button></div>
+   </div>
+   <div class="path-grid" id="pathVisual">
+    <div class="dial"><div class="dial-wrap">
+     <svg viewBox="0 0 360 360" id="ring" aria-hidden="true"></svg>
+     <div class="dial-label" aria-live="polite"><span id="dialTitle"></span><strong id="dialValue"></strong><small id="dialSub"></small></div>
+    </div></div>
+    <div class="breakdown">
+      <div class="equation"><span>整体购买率</span><small>=</small><span>访问率</span><small>×</small><span>访客购买率</span></div>
+      <div id="pathRows"></div>
+      <p id="pathNote"></p>
+      <div class="path-foot"><button class="inline" data-method="breakdown">拆解方法 <i data-i="upRight"></i></button><button class="inline" data-sql="path"><i data-i="code"></i> 复算 SQL</button></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="section" id="people">
+  <div class="wrap">
+   <div class="heading">
+    <div><div class="kicker"><b>03</b> AUDIENCE</div><h2>按购买偏好发邮件，会更好吗？</h2>
+    <p>给只买过女装的客户改发女装邮件，其余人仍发男装。相比统一发男装，每万人估计少 2.7 位买家，差异不显著。</p></div>
+    <button class="outline" data-method="matching">查看策略对照 <i data-i="upRight"></i></button>
+   </div>
+   <div class="forest-box">
+    <div class="forest-top">
+     <div class="seg" id="dimSwitch" role="group" aria-label="客户分组维度"></div>
+     <label class="select-wrap"><select id="groupCompare" aria-label="客群比较基准"></select><i data-i="chevron"></i></label>
+    </div>
+    <div class="forest-body">
+     <div class="forest-panel">
+      <div class="forest-key"><h3>每万名同类客户的新增买家</h3><span><i></i> 95% 置信区间</span></div>
+      <div id="forest"></div>
+     </div>
+     <div id="spotlight" class="spotlight" aria-live="polite"></div>
+    </div>
+    <div class="chart-note"><span id="groupNote"></span><button class="inline" id="segmentSQL"><i data-i="code"></i> 客群 SQL</button></div>
+   </div>
+   <details class="model-fold" id="model">
+    <summary><span class="model-icon"><i data-i="trend"></i></span><span><small>增量模型回测</small><strong>预算有限时，模型选人比随机触达更有效吗？</strong></span><span class="more-hint">展开回测</span><i data-i="plus"></i></summary>
+    <div class="model-body">
+     <p>从男装邮件组和不发邮件组中留出 17,046 人。比较按预测购买概率选人、按预测购买率增量选人，以及按相同比例随机选人。</p>
+     <div class="model-grid">
+      <div>
+       <div class="model-legend"><span>每万名候选客户的新增买家</span><span><i></i>增量</span><span><i></i>购买概率</span><span><i></i>随机</span></div>
+       <div id="modelChart"></div>
+       <label class="range-label" for="coverage">触达比例 <output id="coverageN"></output></label><input id="coverage" type="range" min="1" max="10" step="1" value="3">
+      </div>
+      <div id="modelReport" class="model-summary" aria-live="polite"></div>
+     </div>
+     <div class="chart-note"><button class="inline" data-method="model">模型与验证方法 <i data-i="upRight"></i></button><button class="inline" id="modelSQL"><i data-i="code"></i> 回测 SQL</button></div>
+    </div>
+   </details>
+  </div>
+ </section>
+ %%BUDGET%%
+</main>
+%%DIALOGS%%
+<section id="printDeck" aria-label="演示文稿">%%PRINT%%</section>
+<script type="application/json" id="payload">%%DATA%%</script>
+<script type="application/octet-stream" id="db64">%%DB%%</script>
+<script type="application/octet-stream" id="engine64">%%SQLJS%%</script>
+<script type="application/octet-stream" id="wasm64">%%WASM%%</script>
+<script type="text/plain" id="licenses">%%NOTICE%%</script>
+<script>%%APP%%</script>
+</body>
+</html>

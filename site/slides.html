@@ -1,0 +1,132 @@
+<div class="sheet">
+ <article class="slide cover-slide">
+  <div class="s-brand"><svg><use href="#brand"/></svg> RE:TAIL</div>
+  <div class="s-flag">电商老客召回与增量分析</div>
+  <h2>每万名老客，<br>多了 <em>68</em> 位买家。</h2>
+  <p>男装邮件组的两周购买率比不发组高 0.681 个百分点。<br>每万人增量的 95% 置信区间为 50–86 人。</p>
+  <div class="s-cover-bottom">个人数据分析项目　 /　 SQL　 +　 PYTHON　 /　 A/B/n 随机实验</div>
+ </article>
+</div>
+<div class="sheet">
+ <article class="slide s-result">
+  <div class="s-label">01　实验对照</div>
+  <h2>两封邮件都有效，男装邮件带来的增量更大</h2>
+  <p class="s-lead">64,000 名过去一年消费过的客户随机分为三组。以全部入组客户为分母，比较两周内的购买率。</p>
+  <div class="s-split">
+   <div class="s-bars">
+    <div class="s-chart-title">两周购买率 <small>购买人数 / 入组人数</small></div>
+    <div class="s-bar"><b>不发邮件</b><div><i style="width:38.174%;background:#777777"></i><small>122 / 21,306</small></div><strong>0.573%</strong></div>
+    <div class="s-bar"><b>男装邮件</b><div><i style="width:83.541%"></i><small>267 / 21,307</small></div><strong>1.253%</strong></div>
+    <div class="s-bar"><b>女装邮件</b><div><i style="width:58.914%;background:#a27a50"></i><small>189 / 21,387</small></div><strong>0.884%</strong></div>
+   </div>
+   <div class="s-contrast">
+    <span>男装邮件相比女装邮件</span>
+    <strong>+37 <small>人 / 万人</small></strong>
+    <p>购买率高出 0.369 个百分点，95% 区间约为每万人多 17 至 56 位买家。</p>
+    <div>三次比较的 Holm 校正 p 值均小于 0.001。</div>
+   </div>
+  </div>
+  <div class="s-foot">两组独立比例 Z 检验，双侧。率差为未合并标准误的单项 95% 区间。显示值经四舍五入。</div>
+ </article>
+</div>
+<div class="sheet">
+ <article class="slide s-sql">
+  <div class="s-label">02　SQL 与数据质量</div>
+  <h2>按全字段去重，会把万人增量放大 10.6%</h2>
+  <p class="s-lead">原表没有客户 ID。12 个字段完全相同的 6,562 条额外记录中，购买人数为零。删除它们只会缩小分母。</p>
+  <div class="s-split">
+   <div class="s-code"><div>SQLite <span>保留所有入组记录</span></div>
+<pre><b>WITH</b> rates <b>AS</b> (
+  <b>SELECT</b> arm, 1.0*SUM(buyers)/SUM(n) <b>AS</b> cr
+  <b>FROM</b> cells <b>GROUP BY</b> arm
+)
+<b>SELECT</b> arm, ROUND(10000 * (cr -
+  FIRST_VALUE(cr) <b>OVER</b> (<b>ORDER BY</b> arm)
+), 2) <b>AS</b> extra_buyers
+<b>FROM</b> rates <b>ORDER BY</b> arm;</pre>
+   </div>
+   <div class="s-compare">
+    <div><small>保留 64,000 人</small><b>68.05</b></div>
+    <div><small>按字段去重后剩 57,438 行</small><b>75.25</b></div>
+    <p>按发布者的一行一人定义保留原样本。SQL 另做去重对照，量化清洗选择的影响。</p>
+   </div>
+  </div>
+  <div class="s-foot">SQL 从汇总表还原保留全样本的结果。男装邮件对比不发邮件。分流检验 p = 0.904，12 个前置特征的最大绝对标准化均差为 0.017。</div>
+ </article>
+</div>
+<div class="sheet">
+ <article class="slide s-funnel">
+  <div class="s-visual"></div>
+  <div class="s-label">03　转化拆解</div>
+  <h2>新增买家中，<br>约 <em>69%</em> 对应访问率变化</h2>
+  <p class="s-lead">整体购买率 = 访问率 × 访客购买率</p>
+  <div class="s-meter"><i></i></div>
+  <div class="s-factor"><strong>访问率</strong><span>10.62% → 18.28%</span><b>约 47 人</b></div>
+  <div class="s-factor"><strong>访客购买率</strong><span>5.39% → 6.86%</span><b>约 21 人</b></div>
+  <p class="s-caution">两种替换顺序取平均，分别对应 68.9% 和 31.1%。邮件也会影响访客构成，拆解只描述差异。</p>
+  <div class="s-foot">男装邮件与不发邮件比较，人数按每万名客户折算。</div>
+ </article>
+</div>
+<div class="sheet">
+ <article class="slide s-match">
+  <div class="s-label">04　客群策略</div>
+  <h2>按历史品类匹配邮件，未显示额外优势</h2>
+  <p class="s-lead">尝试只给过去仅购买女装的客户改发女装邮件，其余人仍发男装。用全体客户的品类占比加权比较。</p>
+  <div class="s-split">
+   <div class="s-cohorts">
+    <div class="s-chart-title">各客群两周购买率 <small>以邮件主题分组</small></div>
+    <div class="s-row head"><span>历史品类</span><span>客户数</span><span>男装邮件</span><span>女装邮件</span></div>
+    <div class="s-row"><span>只买男装</span><span>28,818</span><span>1.151%</span><span>0.613%</span></div>
+    <div class="s-row accent"><span>只买女装</span><span>28,734</span><span>1.087%</span><span>1.026%</span></div>
+    <div class="s-row"><span>两类都买</span><span>6,448</span><span>2.430%</span><span>1.464%</span></div>
+   </div>
+   <div class="s-match-note">
+    <span>品类匹配相比统一发男装</span>
+    <strong>−2.7 <small>人 / 万人</small></strong>
+    <p>95% 区间为 −15.7 至 +10.3 人，仍可能略有收益或损失。</p>
+    <p>建议保留统一男装作为基准策略，再验证双品类客户是否值得优先触达。</p>
+   </div>
+  </div>
+  <div class="s-foot">不同历史品类不等于客户性别。6 个维度、3 种比较共 18 次组间异质性检验，Holm 校正后最小 p 值为 0.150。</div>
+ </article>
+</div>
+<div class="sheet">
+ <article class="slide s-uplift">
+  <div class="s-label">05　增量模型回测</div>
+  <h2>只触达三成客户，模型选人能赢过随机吗？</h2>
+  <p class="s-lead">男装与不发邮件两组共 42,613 人。用 60% 的样本训练双模型，保留 17,046 人评估不同名单的购买增量。</p>
+  <div class="s-split">
+   <div class="s-plot">
+    <div class="s-chart-title">每万名候选客户的新增买家</div>
+    <div class="s-legend"><span>增量排序</span><span>购买概率</span><span>随机触达</span></div>
+    <div class="s-curve"></div>
+   </div>
+   <div class="s-method">
+    <h3>三成覆盖下，未见稳定优势</h3>
+    <p>预计每万人新增买家，按增量排序为 <b>16.5</b> 人，按购买概率排序为 <b>9.3</b> 人，随机触达为 <b>18.7</b> 人。</p>
+    <p>增量排序相对随机少 2.2 人，95% 区间为 −16.5 至 +12.1 人。30 次重复划分中，有 17 次差值为正。</p>
+    <div>建议暂缓按模型分配投放名额。</div>
+   </div>
+  </div>
+  <div class="s-foot">两组分别拟合 L2 逻辑回归。区间条件于本次模型，计入选中人群与全体重叠。重复划分仅作敏感性检查。</div>
+ </article>
+</div>
+<div class="sheet">
+ <article class="slide s-end">
+  <div class="s-label">06　投放决策</div>
+  <h2>先复验男装邮件，再决定是否扩大投放</h2>
+  <p class="s-lead">实验中，男装邮件较不发邮件人均增收约 $0.77。假设贡献毛利率 30%，单封保本成本约为 $0.231。</p>
+  <div class="s-split">
+   <div class="s-end-photo">
+    <div class="s-ticket"><span>每万封成本 $2,000 时</span><b>+$309</b><span>预计净增贡献</span><small>95% 区间为 −$532 至 +$1,179</small></div>
+   </div>
+   <div class="s-verdict">
+    <h3>增量可信，盈利还有不确定性</h3>
+    <p>每封成本 $0.20 时，净增贡献区间跨零。先核实毛利、制作和发送成本，再做当期实验。</p>
+    <h3>每组约 26,218 人，跟踪两周</h3>
+    <p>男装邮件与不发邮件等量分流。以 0.573% 为基准，检出 0.20 个百分点的提升。要求净增贡献为正，退订与投诉不突破预设上限。</p>
+   </div>
+  </div>
+  <div class="s-foot">情景测算，非实际利润。金额区间来自 10,000 次 Bootstrap。样本量基于购买率，双侧显著性水平 5%，功效 80%。</div>
+ </article>
+</div>

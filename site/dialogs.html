@@ -1,0 +1,42 @@
+<dialog id="method" class="modal drawer" aria-labelledby="methodLabel">
+ <div class="dialog-top"><h2 id="methodLabel">数据与方法</h2><button class="round" data-close aria-label="关闭数据与方法"><i data-i="close"></i></button></div>
+ <div class="drawer-body" id="methodDetails"></div>
+</dialog>
+<dialog id="lab" class="modal" aria-labelledby="labTitle">
+ <div class="dialog-top"><div><div class="kicker"><b>SQL</b> SQLITE &nbsp; / &nbsp; LOCAL</div><h2 id="labTitle">SQL 工作台</h2></div><button class="round" data-close aria-label="关闭工作台"><i data-i="close"></i></button></div>
+ <div class="lab-label"><span>在浏览器本地运行，使用 64,000 名客户的分组汇总数据。</span><div class="lab-files"><button class="inline" id="sqlDownload"><i data-i="code"></i> 下载 8 条 SQL</button><button class="inline" id="dbDownload"><i data-i="download"></i> 下载数据库</button></div></div>
+ <div class="lab-controls">
+  <label class="select-wrap"><select id="samples" aria-label="查询示例"></select><i data-i="chevron"></i></label>
+  <button class="inline" id="restoreSql"><i data-i="reset"></i> 还原</button>
+  <button class="inline" id="copySql"><i data-i="copy"></i> 复制</button>
+  <button class="btn primary" id="run"><i data-i="play"></i> 运行 SQL</button>
+ </div>
+ <div class="editor"><div class="num-lines" aria-hidden="true" id="lines"></div><div class="code-pane"><pre class="sql-print" aria-hidden="true" id="sqlColor"></pre><textarea aria-label="SQL 代码编辑器" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" id="query" wrap="off"></textarea></div></div>
+ <div class="result-label"><span role="status" id="sqlStatus"></span><button class="inline" id="downloadResult" disabled><i data-i="download"></i> 导出 CSV</button></div>
+ <div id="sqlResults" class="t-wrap" tabindex="0"></div>
+ <details class="fold lab-help"><summary>数据字典与查询说明 <i data-i="plus"></i></summary>
+ <div class="fold-body">
+  <p>可编辑并运行单条 SELECT 或 WITH 查询。快捷键 Ctrl / ⌘ + Enter，最长 8 秒，最多返回前 500 行。网页不含个人明细，下载的数据库与网页使用同一份汇总数据。</p>
+  <dl>
+   <dt>cells</dt><dd>1,581 行，以实验组 arm、历史品类 pref、历史渠道 channel、距上次购买 recent、历史消费 valband、新客标记 tenure、地区 area 分组。<b>SUM(n)</b> 才是人数。visitors 为访客，buyers 为买家，cents 为销售额（美分），cents2 为金额平方和（美分²）。</dd>
+   <dt>metrics</dt><dd>dim 与 grp 为维度和分组。dim='all' 是全体，不能跨维度相加。arm 取 0 不发、1 男装、2 女装。n、v、b 为人数，vr、cr、vc 是访问率、购买率、访客购买率，rpu 是每入组人销售额（美元）。</dd>
+   <dt>comparisons / effects</dt><dd>前者是 SQL 视图，后者增加统计区间和检验。test 减 base 为比较方向。delta 取比例，per10k 取每万人增量，rev 为人均增收，boot_lo 和 boot_hi 为全体金额区间。</dd>
+   <dt>更多表与视图</dt><dd>qc 质量检查，duplicate_demo 去重对照，category_policy 品类策略，interaction 分群检验，targeting 留出回测，plans 样本量。可查询 sqlite_master 查看视图定义。</dd>
+  </dl>
+ </div></details>
+</dialog>
+<dialog id="crowd" class="modal" aria-labelledby="crowdTitle">
+ <div class="dialog-top"><div><div class="kicker"><b>10,000</b> CUSTOMERS</div><h2 id="crowdTitle">一万人里，多少人会买？</h2></div><button class="round" data-close aria-label="关闭点阵图"><i data-i="close"></i></button></div>
+ <div class="crowd-top"><label class="select-wrap"><select id="crowdPair" aria-label="点阵对照策略"></select><i data-i="chevron"></i></label>
+ <div class="seg" id="zoomSwitch" aria-label="点阵视图" role="group"><button data-zoom="1" aria-pressed="true">只看买家</button><button data-zoom="0" aria-pressed="false">全部一万人</button></div></div>
+ <div class="crowd-body">
+   <div class="crowd-canvas"><canvas width="960" height="960" id="dotmap" role="img"></canvas></div>
+   <div class="crowd-data" aria-live="polite"><div id="crowdNumbers"></div><button class="inline" id="seeLiftSQL"><i data-i="code"></i> 复算万人增量</button></div>
+ </div>
+ <p class="note">按两组购买率折算，人数取整。每个点代表 1 名客户，颜色表示人数差，无法识别哪些人是因邮件而购买的。</p>
+</dialog>
+<dialog id="show" aria-label="项目演示">
+ <div class="show-head"><div>RE:TAIL <span>电商老客召回与增量分析</span></div><button class="round" id="expandShow" aria-label="切换全屏"><i data-i="expand"></i></button><button class="round" data-close aria-label="退出演示"><i data-i="close"></i></button></div>
+ <div id="slideSlot"></div>
+ <div class="show-controls"><button class="round" id="slidePrev" aria-label="上一页"><i data-i="left"></i></button><div id="slideDots"></div><output id="slideNumber"></output><button class="round" id="slideNext" aria-label="下一页"><i data-i="right"></i></button></div>
+</dialog>

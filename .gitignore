@@ -1,0 +1,5 @@
+data/hillstrom.csv
+results/retail.sqlite
+__pycache__/
+.venv/
+*.tmp
